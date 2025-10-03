@@ -1,2 +1,10 @@
-# NYU-Study-Camp
-Open-source platform to gamify NYU coursework through levels, challenges, and interactive study modules
+# NYU Study Camp (Working Title)
+
+Open-source platform that turns NYU courses into interactive levels, challenges, and progress tracking.
+
+## Quick Start
+```bash
+# Node
+npm ci && npm run dev
+# Python
+pip install -r requirements.txt && python app.py
