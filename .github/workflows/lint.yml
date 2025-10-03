@@ -1,0 +1,18 @@
+# .github/workflows/lint.yml
+name: Lint
+on: [pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Node lint
+        if: hashFiles('package.json') != ''
+        run: |
+          npm ci
+          npm run lint --if-present
+      - name: Python lint
+        if: hashFiles('pyproject.toml','requirements.txt') != ''
+        run: |
+          pip install ruff
+          ruff check .
